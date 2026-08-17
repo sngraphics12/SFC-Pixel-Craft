@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Urban Thrift</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .cart-page {
+            background: #f5f5ed;
+            min-height: 70vh;
+            padding: 70px 8%;
+        }
+
+        .cart-title {
+            text-align: center;
+            color: #163b3d;
+            font-size: 45px;
+            margin-bottom: 50px;
+        }
+
+        .cart-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 35px;
+        }
+
+        .cart-products {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item img {
+            width: 110px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-details h3 {
+            color: #163b3d;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-details p {
+            color: #5b6040;
+            font-weight: 600;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: #5b6040;
+            color: white;
+            cursor: pointer;
+        }
+
+        .remove-button {
+            border: none;
+            background: #163b3d;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            background: #163b3d;
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            height: fit-content;
+        }
+
+        .cart-summary h2 {
+            margin-bottom: 30px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .checkout-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #c9a27e;
+            color: #163b3d;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .clear-button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c9a27e;
+            background: transparent;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 60px;
+            color: #5b6040;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            color: #163b3d;
+            margin-bottom: 15px;
+        }
+
+        .shop-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            border-radius: 30px;
+            background: #5b6040;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 800px) {
+
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-page {
+                padding: 50px 5%;
+            }
+
+            .cart-title {
+                font-size: 35px;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+            }
+
+        }
+
+
+        .quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.quantity button {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: #5b6040 !important;
+    color: white !important;
+    font-size: 20px !important;
+    font-family: Arial, sans-serif !important;
+    font-weight: bold !important;
+    line-height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.quantity button:hover {
+    background: #2d2433 !important;
+    transform: scale(1.08) !important;
+}
+
+.quantity span {
+    min-width: 30px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: #163b3d;
+}
+
+.remove-button {
+    width: auto !important;
+    min-width: 100px;
+    height: 40px !important;
+    padding: 0 18px !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 25px !important;
+    background: #163b3d !important;
+    color: white !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+}
+
+.remove-button:hover {
+    background: #2d2433 !important;
+    transform: translateY(-2px) !important;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="top-bar">
+
+        <span>
+            <i class="fa-solid fa-recycle"></i>
+            Sustainable Style. Second Hand. First Choice.
+        </span>
+
+        <span>
+            <i class="fa-solid fa-truck"></i>
+            Free Shipping on Orders Above PKR 3,000
+        </span>
+
+         <div class="ticker-content">
+
+        <span id="currentDate"></span>
+
+        <span> | </span>
+
+        <span id="currentTime"></span>
+
+        
+
+    </div>
+
+    </div>
+
+
+    <header>
+
+        <div class="logo">
+        URBAN
+        <small>THRIFT</small>
+    </div>
+        <nav>
+
+            <a href="index.html">HOME</a>
+
+            <a href="products.html">SHOP</a>
+
+            <a href="collections.html">COLLECTIONS</a>
+
+            <a href="about.html">ABOUT US</a>
+
+            <a href="contact.html">CONTACT</a>
+
+            <a href="feedback.html">FEEDBACK</a>
+
+            <a href="sitemap.html">SITE MAP</a>
+
+        </nav>
+
+        <div class="icons">
+
+            <a href="products.html">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <a href="cart.html">
+                <i class="fa-solid fa-shopping-cart"></i>
+            </a>
+
+            <p>
+                welcome!
+                <span id="userName"></span>
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <main class="cart-page">
+
+        <h1 class="cart-title">
+            YOUR SHOPPING CART
+        </h1>
+
+
+        <div class="cart-container">
+
+            <div class="cart-products" id="cartProducts">
+
+            </div>
+
+
+            <div class="cart-summary">
+
+                <h2>
+                    CART SUMMARY
+                </h2>
+
+                <div class="summary-row">
+
+                    <span>
+                        Items
+                    </span>
+
+                    <strong id="totalItems">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="cartSubtotal">
+                        PKR 0
+                    </strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>
+                        Shipping
+                    </span>
+
+                    <strong>
+                        Calculated at checkout
+                    </strong>
+
+                </div>
+
+                <a href="products.html" class="checkout-button">
+                    CHECKOUT
+                </a>
+
+                <button
+                    class="clear-button"
+                    onclick="clearCart()">
+
+                    CLEAR CART
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <div class="footer-logo">
+
+            <h2>URBAN</h2>
+
+            <span>THRIFT</span>
+
+            <p>
+                Urban thrifted fashion<br>
+                for a better future.
+            </p>
+
+            <div class="social">
+                Instagram &nbsp; TikTok &nbsp; Facebook
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <h3>SHOP</h3>
+
+            <a href="products.html">All Products</a>
+
+            <a href="collections.html">Collections</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>CUSTOMER CARE</h3>
+
+            <a href="contact.html">Contact Us</a>
+
+            <a href="feedback.html">Feedback</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>ABOUT US</h3>
+
+            <a href="about.html">Our Story</a>
+
+            <a href="about.html">Sustainability</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>CONTACT</h3>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +92 300 1234567
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                hello@urbanthrift.com
+            </p>
+
+            <p>
+                <i class="fa-solid fa-map-pin"></i>
+                Lahore, Pakistan
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <div class="copyright">
+
+        <i class="fa-regular fa-copyright"></i>
+        2026 Urban Thrift. All Rights Reserved.
+
+    </div>
+
+
+    <script src="cart.js"></script>
+    <script src="time.js"></script>
+
+</body>
+
+</html>

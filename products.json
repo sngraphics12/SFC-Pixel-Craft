@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Urban Hoodie",
+    "category": "jackets",
+    "price": 1950,
+    "image": "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=600&q=80",
+    "description": "Comfortable pre-loved urban hoodie.",
+    "condition": "Excellent",
+    "stock": 5
+  },
+  {
+    "id": 2,
+    "name": "Vintage Denim Jacket",
+    "category": "denim",
+    "price": 2650,
+    "image": "https://images.unsplash.com/photo-1601333144130-8cbb312386b6?auto=format&fit=crop&w=600&q=80",
+    "description": "Classic vintage denim jacket.",
+    "condition": "Very Good",
+    "stock": 4
+  },
+  {
+    "id": 3,
+    "name": "Retro Striped Shirt",
+    "category": "shirts",
+    "price": 1650,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+    "description": "Stylish retro striped shirt.",
+    "condition": "Excellent",
+    "stock": 6
+  },
+  {
+    "id": 4,
+    "name": "Vintage Band Tee",
+    "category": "shirts",
+    "price": 1350,
+    "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80",
+    "description": "Unique vintage band style T-shirt.",
+    "condition": "Good",
+    "stock": 3
+  },
+  {
+    "id": 5,
+    "name": "Corduroy Overshirt",
+    "category": "jackets",
+    "price": 2150,
+    "image": "https://images.unsplash.com/photo-1548883354-94bcfe321cbb?auto=format&fit=crop&w=600&q=80",
+    "description": "Classic corduroy overshirt.",
+    "condition": "Excellent",
+    "stock": 4
+  },
+  {
+    "id": 6,
+    "name": "Classic Knit Sweater",
+    "category": "knitwear",
+    "price": 1850,
+    "image": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80",
+    "description": "Warm and comfortable knit sweater.",
+    "condition": "Very Good",
+    "stock": 5
+  },
+  {
+    "id": 7,
+    "name": "Classic Cargo Pants",
+    "category": "bottoms",
+    "price": 2250,
+    "image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80",
+    "description": "Comfortable classic cargo pants.",
+    "condition": "Excellent",
+    "stock": 4
+  },
+  {
+    "id": 8,
+    "name": "Vintage Blue Jeans",
+    "category": "denim",
+    "price": 2400,
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80",
+    "description": "Classic vintage blue denim jeans.",
+    "condition": "Very Good",
+    "stock": 5
+  }
+]

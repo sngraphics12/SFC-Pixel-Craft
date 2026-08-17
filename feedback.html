@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Thrift - Feedback</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f7f5f0;
+            color: #29202f;
+        }
+
+        .feedback-section {
+            width: 100%;
+            padding: 70px 20px 80px;
+        }
+
+        .feedback-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .feedback-title h1 {
+            font-size: 55px;
+            margin: 0;
+            color: #29202f;
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .feedback-title p {
+            color: #6d6870;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .contactForm {
+            width: 100%;
+            max-width: 665px;
+            margin: auto;
+            background: #ffffff;
+            border: 1px solid #ddd8cf;
+            border-radius: 20px;
+            padding: 42px 38px;
+            box-shadow: 0 8px 25px rgba(45, 36, 51, 0.08);
+        }
+
+        .contactForm h3 {
+            text-align: center;
+            color: #29202f;
+            font-size: 30px;
+            margin: 0 0 35px;
+            font-weight: 700;
+        }
+
+        .inputGroup {
+            margin-bottom: 22px;
+        }
+
+        .inputGroup input,
+        .inputGroup textarea {
+            width: 100%;
+            padding: 18px 20px;
+            border: 1px solid #d8d2c9;
+            outline: none;
+            border-radius: 11px;
+            background: #faf9f6;
+            color: #29202f;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .inputGroup input {
+            height: 58px;
+        }
+
+        .inputGroup textarea {
+            resize: vertical;
+            min-height: 155px;
+        }
+
+        .inputGroup input::placeholder,
+        .inputGroup textarea::placeholder {
+            color: #66636a;
+        }
+
+        .inputGroup input:focus,
+        .inputGroup textarea:focus {
+            border-color: #29202f;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(41, 32, 47, 0.08);
+        }
+
+        .contactBtn {
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 10px;
+            background: #29202f;
+            color: #c9a27e;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contactBtn:hover {
+            background: #3a2d42;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(41, 32, 47, 0.2);
+        }
+
+        .contactBtn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+
+            .feedback-section {
+                padding: 50px 15px 60px;
+            }
+
+            .feedback-title h1 {
+                font-size: 45px;
+            }
+
+            .contactForm {
+                padding: 35px 25px;
+            }
+
+            .contactForm h3 {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .feedback-section {
+                padding: 40px 12px 50px;
+            }
+
+            .feedback-title h1 {
+                font-size: 38px;
+            }
+
+            .feedback-title p {
+                font-size: 14px;
+            }
+
+            .contactForm {
+                padding: 28px 18px;
+                border-radius: 16px;
+            }
+
+            .contactForm h3 {
+                font-size: 23px;
+                margin-bottom: 25px;
+            }
+
+            .inputGroup input,
+            .inputGroup textarea {
+                font-size: 14px;
+            }
+
+            .contactBtn {
+                font-size: 16px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    <span>
+        <i class="fa-solid fa-recycle"></i>
+        Sustainable Style. Second Hand. First Choice.
+    </span>
+
+    <span>
+        <i class="fa-solid fa-truck"></i>
+        Free Shipping on Orders Above PKR 3,000
+    </span>
+    <div class="ticker-content">
+
+        <span id="currentDate"></span>
+
+        <span> | </span>
+
+        <span id="currentTime"></span>
+
+        
+
+    </div>
+</div>
+
+<header>
+
+    <div class="logo">
+        URBAN
+        <small>THRIFT</small>
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="products.html">SHOP</a>
+        <a href="collections.html">COLLECTIONS</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="feedback.html">FEEDBACK</a>
+        <a href="sitemap.html">SITE MAP</a>
+    </nav>
+
+    <div class="icons">
+
+        <a href="products.html#search" aria-label="Search products">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+
+        <a href="products.html#cart" aria-label="Open shopping cart">
+            <i class="fa-solid fa-shopping-cart"></i>
+        </a>
+
+        <p style="font-size: 15px;">
+            welcome! <span id="userName"></span>
+        </p>
+
+    </div>
+
+</header>
+
+<section class="feedback-section">
+
+    <div class="feedback-title">
+
+        <h1>FEEDBACK</h1>
+
+        <p>
+            We would love to hear your thoughts about Urban Thrift.
+        </p>
+
+    </div>
+
+    <div class="contactForm">
+
+        <h3>Send Us Feedback</h3>
+
+        <form id="feedbackForm">
+
+            <div class="inputGroup">
+
+                <input
+                    type="text"
+                    placeholder="Your Name"
+                    required
+                    pattern="[A-Za-z ]{3,50}"
+                    title="Name should contain only letters and spaces and must be at least 3 characters."
+                >
+
+            </div>
+
+            <div class="inputGroup">
+
+                <input
+                    type="email"
+                    placeholder="Email Address"
+                    required
+                    pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                    title="Please enter a valid email address."
+                >
+
+            </div>
+
+            <div class="inputGroup">
+
+                <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    required
+                    pattern="[0-9]{11}"
+                    title="Phone number must contain exactly 11 digits."
+                >
+
+            </div>
+
+            <div class="inputGroup">
+
+                <textarea
+                    rows="6"
+                    placeholder="Write Your Feedback..."
+                    required
+                    minlength="10"
+                    maxlength="500"
+                    title="Feedback must be between 10 and 500 characters."
+                ></textarea>
+
+            </div>
+
+            <button type="submit" class="contactBtn">
+                Send Feedback
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="footer-logo">
+
+        <h2>URBAN</h2>
+
+        <span>THRIFT</span>
+
+        <p>
+            Urban thrifted fashion<br>
+            for a better future.
+        </p>
+
+        <div class="social">
+            Instagram &nbsp; TikTok &nbsp; Facebook
+        </div>
+
+    </div>
+
+    <div>
+
+        <h3>SHOP</h3>
+
+        <a href="#">All Products</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">Sale</a>
+
+    </div>
+
+    <div>
+
+        <h3>CUSTOMER CARE</h3>
+
+        <a href="#">Shipping & Delivery</a>
+        <a href="#">Returns & Exchanges</a>
+        <a href="#">FAQ</a>
+        <a href="#">Size Guide</a>
+
+    </div>
+
+    <div>
+
+        <h3>ABOUT US</h3>
+
+        <a href="#">Our Story</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+
+    </div>
+
+    <div>
+
+        <h3>CONTACT</h3>
+
+        <p>
+            <i class="fa-solid fa-phone"></i>
+            +92 300 1234567
+        </p>
+
+        <p>
+            <i class="fa-solid fa-envelope"></i>
+            hello@urbanthrift.com
+        </p>
+
+        <p>
+            <i class="fa-solid fa-map-pin"></i>
+            Lahore, Pakistan
+        </p>
+
+    </div>
+
+</footer>
+
+<div class="copyright">
+
+    <i class="fa-regular fa-copyright"></i>
+    2026 Urban Thrift. All Rights Reserved.
+
+</div>
+
+<script src="time.js"></script>
+
+<script>
+
+    document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        alert("Thank you for your feedback!");
+
+        this.reset();
+
+    });
+
+</script>
+
+</body>
+</html>
